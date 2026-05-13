@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13 de Maio — Nossa Senhora de Fátima</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold:       #b8902a;
+      --gold-mid:   #d4a840;
+      --gold-light: #e8c96a;
+      --gold-pale:  #fdf5e0;
+      --off-white:  #f9f7f2;
+      --cream:      #fffef9;
+      --navy:       #0f1e38;
+      --navy-mid:   #1a3055;
+      --navy-light: #2a4a7a;
+      --text:       #1a1a2a;
+      --text-mid:   #3a3a50;
+      --text-muted: #6a6a80;
+      --border:     rgba(184,144,42,0.2);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(15,30,56,0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(184,144,42,0.15);
+    }
+    .nav-brand { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1rem; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.07em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .hero-left {
+      background: var(--navy);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 5rem 5rem;
+      position: relative; z-index: 2;
+    }
+    .hero-left::after {
+      content: ''; position: absolute; right: -55px; top: 0; bottom: 0; width: 110px;
+      background: var(--navy);
+      clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%);
+      z-index: 3;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold-light); }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem,4vw,4rem); font-weight: 700; color: #fff; line-height: 1.15; margin-bottom: 1.6rem; }
+    .hero h1 em { font-style: italic; color: var(--gold-light); display: block; }
+    .hero-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.06rem; color: rgba(255,255,255,0.52); line-height: 1.75; max-width: 400px; padding-left: 1.2rem; border-left: 2px solid var(--gold); margin-bottom: 2.5rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.8rem 1.8rem; border-radius: 4px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: all 0.22s; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-mid); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.22); }
+    .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--navy) 0%, transparent 35%), linear-gradient(to top, rgba(15,30,56,0.65) 0%, transparent 50%); }
+    .hero-caption { position: absolute; bottom: 1.8rem; right: 1.8rem; z-index: 2; color: rgba(255,255,255,0.38); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* STATS BAR */
+    .stats-bar { background: var(--navy-mid); display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid rgba(184,144,42,0.2); }
+    .stat-item { padding: 1.5rem 2rem; border-right: 1px solid rgba(184,144,42,0.12); text-align: center; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); display: block; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 0.2rem; }
+
+    /* SECTION BASE */
+    section { padding: 6rem 5vw; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    .section-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+    h2.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 1rem; }
+    h2.sec-title.light { color: #fff; }
+    .sec-lead { font-size: 1.08rem; color: var(--text-muted); max-width: 580px; line-height: 1.75; margin-bottom: 3rem; }
+    .sec-lead.light { color: rgba(255,255,255,0.52); }
+
+    /* HISTÓRIA */
+    .historia { background: var(--off-white); }
+    .historia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .img-frame { position: relative; }
+    .img-frame img { width: 100%; height: 460px; object-fit: cover; border-radius: 6px; display: block; position: relative; z-index: 1; }
+    .img-frame::before { content: ''; position: absolute; top: -14px; left: -14px; right: 14px; bottom: 14px; border: 1px solid var(--gold); border-radius: 6px; z-index: 0; }
+    .img-badge { position: absolute; z-index: 2; bottom: -18px; right: -18px; background: var(--gold); color: #fff; font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; line-height: 1; box-shadow: 0 4px 20px rgba(184,144,42,0.4); }
+    .img-badge span { font-size: 0.58rem; letter-spacing: 0.1em; margin-top: 3px; }
+    .historia-text p { font-size: 1.05rem; line-height: 1.85; color: var(--text-mid); margin-bottom: 1.2rem; }
+    .historia-text p:first-of-type::first-letter { font-family: 'Playfair Display', serif; font-size: 3rem; float: left; line-height: 0.78; margin-right: 0.1em; color: var(--gold); font-weight: 700; }
+
+    /* APARIÇÕES */
+    .aparicoes { background: var(--navy); padding: 5rem 5vw; }
+    .aparicoes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; background: rgba(184,144,42,0.1); border: 1px solid rgba(184,144,42,0.12); border-radius: 8px; overflow: hidden; }
+    .apar-card { background: rgba(255,255,255,0.04); padding: 2rem 1.8rem; transition: background 0.2s; }
+    .apar-card:hover { background: rgba(255,255,255,0.08); }
+    .apar-date { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1; }
+    .apar-month { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.32); margin: 0.2rem 0 1rem; }
+    .apar-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: #fff; margin-bottom: 0.5rem; }
+    .apar-card p { font-size: 0.88rem; color: rgba(255,255,255,0.48); line-height: 1.6; }
+
+    /* CELEBRAÇÕES */
+    .celebracoes { background: var(--cream); }
+    .celeb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+    .celeb-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .celeb-imgs img { width: 100%; height: 200px; object-fit: cover; border-radius: 6px; display: block; }
+    .celeb-imgs img:first-child { grid-column: 1 / -1; height: 260px; }
+    .celeb-item { display: flex; gap: 1.2rem; margin-bottom: 1.8rem; }
+    .celeb-item:last-child { margin-bottom: 0; }
+    .celeb-ico { flex-shrink: 0; width: 44px; height: 44px; background: var(--gold-pale); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .celeb-item h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 0.3rem; }
+    .celeb-item p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ORAÇÃO */
+    .oracao { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); text-align: center; }
+    .prayer-card { max-width: 600px; margin: 0 auto; background: rgba(255,255,255,0.05); border: 1px solid rgba(184,144,42,0.25); border-radius: 10px; padding: 3rem 2.5rem; }
+    .prayer-card p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem; color: rgba(255,255,255,0.85); line-height: 2; }
+    .prayer-attr { font-style: normal; font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.28); margin-top: 1.4rem; display: block; }
+
+    /* IMACULADO CORAÇÃO */
+    .imaculado { background: var(--gold-pale); }
+    .imaculado-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: start; }
+    .highlight-box { background: var(--navy); border-radius: 8px; padding: 1.8rem 2rem; margin-top: 2rem; }
+    .highlight-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.02rem; color: rgba(255,255,255,0.85); line-height: 1.75; }
+    .highlight-box cite { display: block; font-style: normal; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); margin-top: 0.8rem; }
+    .consag-list { list-style: none; }
+    .consag-list li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+    .consag-list li:last-child { border-bottom: none; }
+    .consag-year { flex-shrink: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--gold); min-width: 50px; }
+    .consag-list li p { font-size: 0.93rem; color: var(--text-mid); line-height: 1.6; }
+    .heart-wrap { text-align: center; margin-bottom: 2rem; }
+    .heart-wrap svg { width: 160px; height: 160px; }
+
+    /* MENSAGEM */
+    .mensagem { background: var(--off-white); }
+    .msg-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.4rem; }
+    .msg-card { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 1.8rem; transition: box-shadow 0.2s, transform 0.2s; }
+    .msg-card:hover { box-shadow: 0 6px 28px rgba(184,144,42,0.1); transform: translateY(-3px); }
+    .msg-icon { font-size: 1.7rem; margin-bottom: 0.7rem; display: block; }
+    .msg-card h4 { font-family: 'Playfair Display', serif; font-size: 1.08rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .msg-card p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* DEVOÇÃO ATUAL */
+    .devocao { background: var(--navy); }
+    .dev-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.4rem; }
+    .dev-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(184,144,42,0.18); border-radius: 8px; padding: 1.8rem; transition: background 0.2s; }
+    .dev-card:hover { background: rgba(255,255,255,0.08); }
+    .dev-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); display: block; margin-bottom: 0.4rem; }
+    .dev-stat { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); display: block; margin-bottom: 0.3rem; }
+    .dev-card h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: #fff; margin-bottom: 0.5rem; }
+    .dev-card p { font-size: 0.9rem; color: rgba(255,255,255,0.48); line-height: 1.65; }
+
+    /* TIMELINE */
+    .tl-wrap { position: relative; padding-left: 2.8rem; margin-top: 3rem; }
+    .tl-wrap::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--gold), transparent); }
+    .tl-item { position: relative; margin-bottom: 2.2rem; }
+    .tl-item::before { content: ''; position: absolute; left: -2.5rem; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(232,201,106,0.15); }
+    .tl-yr { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+    .tl-item h4 { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: #fff; margin-bottom: 0.35rem; }
+    .tl-item p { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+    /* FOOTER */
+    footer { background: #070d1c; color: rgba(255,255,255,0.32); text-align: center; padding: 3rem 2rem; font-size: 0.87rem; line-height: 1.9; }
+    footer strong { color: var(--gold-light); }
+    .footer-mark { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); display: block; margin-bottom: 0.7rem; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 6rem 2rem 2.5rem; }
+      .hero-left::after { display: none; }
+      .hero-right { height: 300px; }
+      .historia-grid, .celeb-grid, .imaculado-inner, .msg-grid, .dev-grid { grid-template-columns: 1fr; }
+      .aparicoes-grid { grid-template-columns: 1fr 1fr; }
+      .stats-bar { grid-template-columns: 1fr 1fr 1fr; }
+      nav { padding: 0.9rem 1.2rem; }
+      .nav-links { gap: 1rem; }
+      section { padding: 4rem 1.5rem; }
+    }
+    @media (max-width: 520px) {
+      .aparicoes-grid { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(184,144,42,0.12); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Nossa Senhora de Fátima</span>
+  <ul class="nav-links">
+    <li><a href="#historia">História</a></li>
+    <li><a href="#celebracoes">Celebrações</a></li>
+    <li><a href="#imaculado">Imaculado Coração</a></li>
+    <li><a href="#devocao">Devoção Hoje</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <span class="eyebrow">13 de Maio · Dia de Festa</span>
+    <h1>Nossa Senhora<em>de Fátima</em></h1>
+    <p class="hero-quote">
+      "Rezem o Rosário todos os dias para alcançar a paz para o mundo e o fim da guerra."<br>
+      — Nossa Senhora, 1917
+    </p>
+    <div class="hero-btns">
+      <a href="#historia" class="btn btn-gold">Conhecer a História</a>
+      <a href="#imaculado" class="btn btn-outline">Imaculado Coração</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Virgen_de_Fatima_%28Escultura%29.jpg/800px-Virgen_de_Fatima_%28Escultura%29.jpg"
+      alt="Estátua de Nossa Senhora de Fátima"
+      onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Fatima_Capelinha_das_Apari%C3%A7%C3%B5es.jpg/800px-Fatima_Capelinha_das_Apari%C3%A7%C3%B5es.jpg'"
+    />
+    <span class="hero-caption">Santuário de Fátima, Portugal</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">1917</span><span class="stat-label">Ano das Aparições</span></div>
+  <div class="stat-item"><span class="stat-num">6,2M</span><span class="stat-label">Peregrinos em 2024</span></div>
+  <div class="stat-item"><span class="stat-num">107</span><span class="stat-label">Anos de Devoção</span></div>
+</div>
+
+<!-- HISTÓRIA -->
+<section class="historia" id="historia">
+  <div class="container">
+    <div class="historia-grid">
+      <div class="img-frame reveal">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Fatima_Capelinha_das_Apari%C3%A7%C3%B5es.jpg/800px-Fatima_Capelinha_das_Apari%C3%A7%C3%B5es.jpg"
+          alt="Capelinha das Aparições em Fátima"
+        />
+        <div class="img-badge">13<br><span>Maio</span></div>
+      </div>
+      <div class="historia-text reveal">
+        <span class="section-tag">A Aparição</span>
+        <h2 class="sec-title">A História<br>de Fátima</h2>
+        <p>Em 13 de maio de 1917, três pastorinhos da aldeia de Aljustrel, em Fátima, Portugal, testemunharam um acontecimento que mudaria a história da fé católica. Lúcia dos Santos, de dez anos, e seus primos Francisco e Jacinta Marto viram uma mulher de intensa luminosidade branca sobre a copa de uma azinheira.</p>
+        <p>A Senhora apareceria ainda cinco vezes ao longo de 1917, sempre no dia 13 de cada mês, de maio a outubro. Em suas mensagens, pedia orações pelo fim da Primeira Guerra Mundial, conversão dos pecadores e devoção ao Imaculado Coração de Maria.</p>
+        <p>No dia 13 de outubro de 1917, o "Milagre do Sol" foi testemunhado por cerca de 70 mil pessoas reunidas na Cova da Iria. Desde então, Fátima tornou-se um dos maiores santuários marianos do mundo, recebendo peregrinos de todos os continentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APARIÇÕES -->
+<section class="aparicoes" id="aparicoes">
+  <div class="container">
+    <div style="margin-bottom:2.5rem;">
+      <span class="section-tag" style="color:var(--gold-light)">1917</span>
+      <h2 class="sec-title light reveal">As Seis Aparições</h2>
+    </div>
+    <div class="aparicoes-grid reveal">
+      <div class="apar-card"><div class="apar-date">13</div><div class="apar-month">Maio · 1ª Aparição</div><h3>O Primeiro Encontro</h3><p>Nossa Senhora aparece na Cova da Iria, pedindo às crianças que voltassem pelo mesmo lugar por seis meses.</p></div>
+      <div class="apar-card"><div class="apar-date">13</div><div class="apar-month">Junho · 2ª Aparição</div><h3>Francisco e Jacinta</h3><p>A Senhora anuncia que os dois primos serão levados logo ao Céu, e que Lúcia ficará mais tempo na terra.</p></div>
+      <div class="apar-card"><div class="apar-date">13</div><div class="apar-month">Julho · 3ª Aparição</div><h3>Os Três Segredos</h3><p>Revelação dos três Segredos de Fátima, incluindo a visão do inferno e a devoção ao Imaculado Coração.</p></div>
+      <div class="apar-card"><div class="apar-date">19</div><div class="apar-month">Agosto · 4ª Aparição</div><h3>Aparição nos Valinhos</h3><p>Ocorre nos Valinhos pois as crianças foram presas pelo administrador local no dia 13 daquele mês.</p></div>
+      <div class="apar-card"><div class="apar-date">13</div><div class="apar-month">Setembro · 5ª Aparição</div><h3>A Paz no Mundo</h3><p>Nossa Senhora pede que se continue rezando o Rosário para obter a paz e o fim da guerra.</p></div>
+      <div class="apar-card"><div class="apar-date">13</div><div class="apar-month">Outubro · O Milagre</div><h3>O Sol Dança</h3><p>A Senhora revela ser Nossa Senhora do Rosário. 70 mil testemunham o extraordinário Milagre do Sol.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CELEBRAÇÕES -->
+<section class="celebracoes" id="celebracoes">
+  <div class="container">
+    <div class="celeb-grid">
+      <div class="celeb-imgs reveal">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Prociss%C3%A3o_das_velas_em_F%C3%A1tima.jpg/800px-Prociss%C3%A3o_das_velas_em_F%C3%A1tima.jpg"
+          alt="Procissão das Velas em Fátima"
+          onerror="this.style.background='#1a3055'; this.style.display='block'"
+        />
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Fatima_-_Sanctuary_by_night.jpg/640px-Fatima_-_Sanctuary_by_night.jpg"
+          alt="Santuário de Fátima à noite"
+          onerror="this.style.background='#0f1e38'"
+        />
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Sanctuary_of_Our_Lady_of_Fatima_-_Basilica_of_the_Holy_Trinity.jpg/640px-Sanctuary_of_Our_Lady_of_Fatima_-_Basilica_of_the_Holy_Trinity.jpg"
+          alt="Basílica da Santíssima Trindade"
+          onerror="this.style.background='#2a4a7a'"
+        />
+      </div>
+      <div class="reveal">
+        <span class="section-tag">Cada 13 de Maio</span>
+        <h2 class="sec-title" style="margin-bottom:0.6rem;">As Celebrações<br>em Fátima</h2>
+        <p style="color:var(--text-muted); font-size:0.98rem; line-height:1.75; margin-bottom:2rem;">A cada 13 de maio, centenas de milhares de peregrinos de todo o mundo convergem ao Santuário de Fátima. Em 2024, o santuário acolheu 6,2 milhões de visitantes ao longo do ano.</p>
+        <div class="celeb-item"><div class="celeb-ico">🕯️</div><div><h4>Procissão das Velas</h4><p>Realizada na noite do dia 12, conduz a imagem de Nossa Senhora até ao altar do Recinto de Oração. Desde 2025, acontece diariamente no santuário, após o Rosário das 21h30.</p></div></div>
+        <div class="celeb-item"><div class="celeb-ico">🕊️</div><div><h4>Procissão do Adeus</h4><p>Realizada no encerramento das grandes peregrinações, simboliza a despedida dos fiéis de Nossa Senhora em uma das cenas mais emocionantes do calendário de Fátima.</p></div></div>
+        <div class="celeb-item"><div class="celeb-ico">⛪</div><div><h4>Missa Internacional</h4><p>Celebrada ao ar livre na Esplanada do Rosário, reúne bispos, sacerdotes e fiéis dos cinco continentes na manhã do dia 13 de maio.</p></div></div>
+        <div class="celeb-item"><div class="celeb-ico">📿</div><div><h4>Vigília e Rosário</h4><p>Na noite de 12 para 13, peregrinos rezam em vigília na Capelinha das Aparições, o coração espiritual do santuário.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORAÇÃO -->
+<section class="oracao">
+  <div class="container reveal">
+    <span class="section-tag" style="color:var(--gold-light); justify-content:center; display:flex;">Oração</span>
+    <h2 class="sec-title light" style="text-align:center; margin-bottom:0.5rem;">A Jaculatória de Fátima</h2>
+    <p class="sec-lead light" style="margin:0 auto 2.5rem; text-align:center;">Ensinada pelo Anjo da Paz às crianças, em 1916</p>
+    <div class="prayer-card">
+      <p>Ó minha Jesus, perdoai-nos,<br>livrai-nos do fogo do inferno,<br>levai as almas todas para o Céu,<br>especialmente as que mais precisarem<br>da vossa misericórdia.</p>
+      <cite class="prayer-attr">Jaculatória ensinada na aparição do Anjo · Fátima, 1916</cite>
+    </div>
+  </div>
+</section>
+
+<!-- IMACULADO CORAÇÃO -->
+<section class="imaculado" id="imaculado">
+  <div class="container">
+    <div class="imaculado-inner">
+      <div class="reveal">
+        <span class="section-tag">Espiritualidade</span>
+        <h2 class="sec-title">O Imaculado<br>Coração de Maria<br>e a Igreja Hoje</h2>
+        <p style="font-size:1.02rem; color:var(--text-mid); line-height:1.82; margin-bottom:1.2rem;">
+          Na aparição de 13 de junho de 1917, Nossa Senhora mostrou seu Imaculado Coração às crianças, cercado de espinhos — símbolo das dores causadas pelos pecados da humanidade. Em julho do mesmo ano, pediu explicitamente a consagração da Rússia ao seu Imaculado Coração, prometendo que isso traria a paz ao mundo.
+        </p>
+        <p style="font-size:1.02rem; color:var(--text-mid); line-height:1.82; margin-bottom:1.2rem;">
+          A devoção ao Imaculado Coração de Maria é inseparável da mensagem de Fátima. Nossa Senhora a apresentou como refúgio e caminho de salvação, pedindo também a devoção dos Primeiros Sábados — cinco primeiros sábados consecutivos de Confissão, Comunhão, Terço e meditação dos mistérios, em ato de reparação.
+        </p>
+        <p style="font-size:1.02rem; color:var(--text-mid); line-height:1.82; margin-bottom:1.5rem;">
+          Para a Igreja, o Imaculado Coração de Maria representa o modelo perfeito de entrega a Deus — o coração de uma criatura sem pecado, que acolheu o Verbo eterno e guarda todas as coisas meditando-as (Lc 2,19). A sua memória litúrgica é celebrada no sábado seguinte à solenidade do Sagrado Coração de Jesus.
+        </p>
+        <div class="highlight-box">
+          <p>"O conteúdo do apelo de Nossa Senhora de Fátima está tão profundamente radicado no Evangelho e em toda a Tradição, que a Igreja se sente interpelada por essa mensagem."</p>
+          <cite>— São João Paulo II</cite>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="heart-wrap">
+          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="hg" cx="50%" cy="38%">
+                <stop offset="0%" stop-color="#e8c96a"/>
+                <stop offset="100%" stop-color="#b8902a"/>
+              </radialGradient>
+            </defs>
+            <g opacity="0.14" stroke="#b8902a" stroke-width="1">
+              <line x1="90" y1="90" x2="90" y2="8"/>
+              <line x1="90" y1="90" x2="148" y2="22"/>
+              <line x1="90" y1="90" x2="172" y2="65"/>
+              <line x1="90" y1="90" x2="162" y2="118"/>
+              <line x1="90" y1="90" x2="126" y2="164"/>
+              <line x1="90" y1="90" x2="54"  y2="164"/>
+              <line x1="90" y1="90" x2="18"  y2="118"/>
+              <line x1="90" y1="90" x2="8"   y2="65"/>
+              <line x1="90" y1="90" x2="32"  y2="22"/>
+            </g>
+            <path d="M90 140 C54 117 27 100 27 72 C27 52 44 38 63 38 C74 38 83 44 90 53 C97 44 106 38 117 38 C136 38 153 52 153 72 C153 100 126 117 90 140Z" fill="url(#hg)" opacity="0.9"/>
+            <ellipse cx="90" cy="87" rx="38" ry="28" fill="none" stroke="#1a3055" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.45"/>
+            <path d="M86 42 C86 35 94 27 94 20 C94 27 102 33 98 42" fill="#d4a840" opacity="0.75"/>
+            <rect x="87.5" y="22" width="5" height="16" rx="1.5" fill="#1a3055" opacity="0.55"/>
+            <rect x="81" y="26" width="18" height="4.5" rx="1.5" fill="#1a3055" opacity="0.55"/>
+          </svg>
+        </div>
+
+        <span class="section-tag" style="justify-content:center; margin-bottom:1rem;">Consagrações ao Imaculado Coração</span>
+        <ul class="consag-list">
+          <li><span class="consag-year">1942</span><p><strong>Pio XII</strong> consagra o mundo ao Coração de Maria durante a Segunda Guerra Mundial.</p></li>
+          <li><span class="consag-year">1964</span><p><strong>Paulo VI</strong> renova a consagração de toda a humanidade no Concílio Vaticano II.</p></li>
+          <li><span class="consag-year">1984</span><p><strong>João Paulo II</strong> realiza a consagração confirmada por Irmã Lúcia como válida, unido a todos os bispos do mundo.</p></li>
+          <li><span class="consag-year">2022</span><p><strong>Francisco</strong> consagra a Rússia e a Ucrânia em pleno conflito armado, unido simultaneamente ao Santuário de Fátima e a bispos dos cinco continentes.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENSAGEM -->
+<section class="mensagem" id="mensagem">
+  <div class="container">
+    <span class="section-tag">A Mensagem</span>
+    <h2 class="sec-title reveal">O Que Nossa Senhora Pediu</h2>
+    <p class="sec-lead reveal">Três pilares que continuam urgentes no século XXI</p>
+    <div class="msg-grid">
+      <div class="msg-card reveal"><span class="msg-icon">📿</span><h4>O Rosário Diário</h4><p>Rezar o Rosário todos os dias pela paz e pela conversão dos pecadores — pedido repetido nas seis aparições.</p></div>
+      <div class="msg-card reveal"><span class="msg-icon">🕊️</span><h4>Paz entre as Nações</h4><p>O fim das guerras pela oração e conversão dos corações — tão urgente hoje quanto em 1917.</p></div>
+      <div class="msg-card reveal"><span class="msg-icon">❤️</span><h4>Devoção ao Coração</h4><p>A consagração pessoal ao Imaculado Coração de Maria como caminho de entrega total a Deus.</p></div>
+      <div class="msg-card reveal"><span class="msg-icon">✝️</span><h4>Penitência e Reparação</h4><p>Os Cinco Primeiros Sábados e sacrifícios pelas almas do purgatório e pelos pecadores.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVOÇÃO HOJE -->
+<section class="devocao" id="devocao">
+  <div class="container">
+    <span class="section-tag" style="color:var(--gold-light);">Hoje</span>
+    <h2 class="sec-title light reveal">Fátima Viva<br>no Século XXI</h2>
+    <p class="sec-lead light reveal">A mensagem de Fátima ressoa com força crescente num mundo marcado por guerras, divisões e crises espirituais.</p>
+    <div class="dev-grid">
+      <div class="dev-card reveal"><span class="dev-stat">6,2M</span><span class="dev-tag">Peregrinos em 2024</span><h4>Santuário mais visitado de Portugal</h4><p>Com crescimento contínuo de grupos organizados, o santuário recebe peregrinos dos cinco continentes o ano inteiro.</p></div>
+      <div class="dev-card reveal"><span class="dev-tag">Primeiros Sábados</span><h4>Uma Devoção Global</h4><p>Pedida por Nossa Senhora em 1925, a prática dos Primeiros Sábados reúne milhões de fiéis mensalmente em todo o mundo.</p></div>
+      <div class="dev-card reveal"><span class="dev-tag">Papa Francisco · 2022</span><h4>Consagração pela Paz</h4><p>Em plena guerra na Ucrânia, Francisco renovou a consagração ao Imaculado Coração unido a todos os bispos do mundo.</p></div>
+      <div class="dev-card reveal"><span class="dev-tag">Liturgia Universal</span><h4>Memória em 13 de Maio</h4><p>A festa de Fátima é celebrada em toda a Igreja. O Imaculado Coração de Maria tem memória litúrgica própria no calendário universal.</p></div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; color:#fff; font-size:1.35rem; margin-top:4rem; margin-bottom:0.5rem;">Marcos Históricos</h3>
+    <div class="tl-wrap">
+      <div class="tl-item reveal"><div class="tl-yr">1916</div><h4>O Anjo de Portugal</h4><p>O Anjo da Paz aparece três vezes às crianças, ensinando-lhes orações e preparando-as para as aparições.</p></div>
+      <div class="tl-item reveal"><div class="tl-yr">1917</div><h4>As Seis Aparições</h4><p>De maio a outubro, Nossa Senhora aparece na Cova da Iria, culminando no Milagre do Sol de 13 de outubro.</p></div>
+      <div class="tl-item reveal"><div class="tl-yr">1930</div><h4>Aprovação Eclesiástica</h4><p>O Bispo de Leiria declara as aparições "dignas de crédito", autorizando oficialmente o culto mariano.</p></div>
+      <div class="tl-item reveal"><div class="tl-yr">1981</div><h4>João Paulo II e Fátima</h4><p>Sobrevivendo ao atentado de 13 de maio, João Paulo II atribui sua vida a Nossa Senhora e peregrina ao santuário.</p></div>
+      <div class="tl-item reveal"><div class="tl-yr">2017</div><h4>Canonização no Centenário</h4><p>Francisco canoniza Francisco e Jacinta Marto em Fátima, nas comemorações do centenário das aparições.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-mark">✦</span>
+  <p>Em honra de <strong>Nossa Senhora de Fátima</strong></p>
+  <p>13 de Maio &mdash; Festa Litúrgica Universal</p>
+  <p style="margin-top:1rem; font-size:0.76rem; opacity:0.3;">"Com Deus nada é impossível." — Lc 1,37 &nbsp;·&nbsp; Nossa Senhora de Fátima, rogai por nós!</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
